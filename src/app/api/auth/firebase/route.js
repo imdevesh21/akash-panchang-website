@@ -69,7 +69,7 @@ export async function POST(req) {
       provider: 'firebase',
     };
 
-    const token = signSession({ uid, email, name, city: idx, iat: Date.now() });
+    const token = signSession({ uid, email, name, photoURL, city: idx, iat: Date.now() });
     const res = NextResponse.json({ ok: true, user });
     res.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,

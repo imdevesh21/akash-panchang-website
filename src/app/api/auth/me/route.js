@@ -19,7 +19,7 @@ export async function GET() {
     uid: record?.uid || session.uid || '',
     email: record?.email || session.email || '',
     name: record?.name ?? session.name ?? '',
-    photoURL: record?.photoURL || '',
+    photoURL: record?.photoURL || session.photoURL || '',
     phone: session.phone || '',
     city: record?.cityIndex ?? session.city ?? 0,
     provider: record?.uid || session.uid ? 'firebase' : 'phone',

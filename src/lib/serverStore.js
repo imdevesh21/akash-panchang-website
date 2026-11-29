@@ -3,8 +3,9 @@ import path from 'path';
 import crypto from 'crypto';
 
 export const DATA_DIR = path.join(process.cwd(), 'data');
-export const SUBSCRIBERS_FILE = path.join(DATA_DIR, 'subscribers.json');
-export const MESSAGES_FILE = path.join(DATA_DIR, 'messages.json');
+export const RUNTIME_DIR = process.env.VERCEL ? '/tmp/akash-panchang-data' : DATA_DIR;
+export const SUBSCRIBERS_FILE = path.join(RUNTIME_DIR, 'subscribers.json');
+export const MESSAGES_FILE = path.join(RUNTIME_DIR, 'messages.json');
 export const ADMIN_KEY = process.env.ADMIN_KEY || 'akash-admin-2026';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'akash-panchang-session-secret-2026';
 export const SESSION_COOKIE = 'ap_session';
