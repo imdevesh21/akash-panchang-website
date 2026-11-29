@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+dist/
+
+# Environment variables
+.env
+.env*.local
+
+# Runtime user data
+data/subscribers.json
+data/messages.json
+
+# OS / Logs
+.DS_Store
+*.log
+npm-debug.log*
+pnpm-debug.log*
