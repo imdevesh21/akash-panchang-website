@@ -25,6 +25,7 @@ import RecapStrip from './components/RecapStrip.jsx';
 import StarfieldBackground from './components/StarfieldBackground.jsx';
 import SignupModal from './components/SignupModal.jsx';
 import AdminPanel from './components/AdminPanel.jsx';
+import AiAssistant from './components/AiAssistant.jsx';
 
 const MON = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितम्बर', 'अक्टूबर', 'नवम्बर', 'दिसम्बर'];
 
@@ -617,6 +618,22 @@ export default function App() {
         }}
         cities={cities}
         mantras={mantras}
+      />
+
+      <AiAssistant
+        dateStr={dateStr}
+        cityIdx={cityIdx}
+        activeCity={activeCity}
+        minutes={minutes}
+        lang={lang}
+        t={t}
+        onAction={(act) => {
+          if (act.type === 'slide' && typeof act.index === 'number') goSlide(act.index);
+          else if (act.type === 'center' && act.bodyId) {
+            handleCenterBody(act.bodyId);
+            goSlide(0);
+          }
+        }}
       />
     </>
   );

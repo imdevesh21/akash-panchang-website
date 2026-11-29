@@ -2402,3 +2402,33 @@
 .lgprof h2 { text-align: left; margin: 0; font-size: 21px; }
 .lgprof .sub { text-align: left; }
 .lgav { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--amber); object-fit: cover; flex: none; }
+
+/* ---- Akash AI Assistant ---- */
+.ai-fab { position: fixed; left: 14px; bottom: 72px; z-index: 48; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 201, 51, 0.55); background: linear-gradient(135deg, rgba(24, 32, 78, 0.92), rgba(14, 18, 46, 0.94)); color: #FFE28A; font-weight: 700; font-size: 13.5px; cursor: pointer; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform 0.15s, border-color 0.2s, background 0.2s; }
+.ai-fab:hover, .ai-fab.on { transform: translateY(-2px); border-color: var(--amber); background: linear-gradient(135deg, #2B388C, #192156); color: #fff; }
+.ai-drawer { position: fixed; left: 14px; bottom: 122px; z-index: 49; width: min(390px, calc(100vw - 28px)); height: min(500px, calc(100dvh - 160px)); display: flex; flex-direction: column; border-radius: 18px; background: linear-gradient(165deg, rgba(16, 22, 58, 0.96), rgba(7, 10, 26, 0.97)); border: 1px solid rgba(143, 168, 255, 0.34); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow: hidden; animation: lgIn 0.2s ease-out both; }
+.ai-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid rgba(110, 130, 230, 0.24); background: rgba(24, 32, 80, 0.5); }
+.ai-head b { display: block; color: var(--amber); font-size: 14.5px; }
+.ai-head small { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.ai-x { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(110, 130, 230, 0.3); background: rgba(255, 255, 255, 0.06); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.ai-body { flex: 1 1 auto; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+.ai-empty p { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.ai-chips { display: flex; flex-direction: column; gap: 6px; }
+.ai-chips button { text-align: left; background: rgba(143, 168, 255, 0.1); border: 1px solid rgba(143, 168, 255, 0.26); color: var(--ink); border-radius: 10px; padding: 8px 11px; font-size: 13px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.ai-chips button:hover { background: rgba(255, 201, 51, 0.16); border-color: var(--amber); }
+.ai-msg { display: flex; flex-direction: column; gap: 6px; max-width: 92%; }
+.ai-msg.user { align-self: flex-end; }
+.ai-msg.assistant { align-self: flex-start; }
+.ai-bubble { padding: 9px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+.ai-msg.user .ai-bubble { background: linear-gradient(135deg, #FF9933, #FFC933); color: #1B1405; font-weight: 600; border-bottom-right-radius: 4px; }
+.ai-msg.assistant .ai-bubble { background: rgba(24, 33, 78, 0.78); border: 1px solid rgba(110, 130, 230, 0.25); color: var(--ink); border-bottom-left-radius: 4px; }
+.ai-bubble.dim { color: var(--muted); }
+.ai-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-acts button { background: rgba(255, 201, 51, 0.14); border: 1px solid rgba(255, 201, 51, 0.45); color: #FFE28A; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ai-acts button:hover { background: var(--amber); color: #1B1405; }
+.ai-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid rgba(110, 130, 230, 0.22); background: rgba(6, 9, 24, 0.85); }
+.ai-form input { flex: 1; min-height: 38px; background: rgba(14, 20, 48, 0.9); border: 1px solid rgba(110, 130, 230, 0.32); border-radius: 999px; padding: 0 14px; font-size: 13.5px; color: var(--ink); }
+.ai-form button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--amber); color: #1B1405; font-weight: 700; cursor: pointer; flex: none; }
+.ai-form button:disabled { opacity: 0.45; cursor: default; }
+@media (max-width: 760px) { .ai-fab { bottom: 68px; left: 10px; height: 38px; padding: 0 13px; font-size: 12.5px; } .ai-drawer { left: 10px; bottom: 114px; } }
+html.skyfs .ai-fab, html.skyfs .ai-drawer { display: none !important; }

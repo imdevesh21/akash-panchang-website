@@ -93,3 +93,10 @@ export async function sendAdminTest(adminKey, { phone, city }) {
 export function getCsvDownloadUrl(adminKey) {
   return `${API_BASE}/list?format=csv&key=${encodeURIComponent(adminKey)}`;
 }
+
+export async function askAkashAI(payload) {
+  return request('/ai/chat', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
