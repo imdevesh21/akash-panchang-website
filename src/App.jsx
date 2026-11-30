@@ -81,6 +81,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [signupOpen, setSignupOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState(null);
 
   // Hydrate client-only state (clock, localStorage, hash, and real /api/auth/me session)
   useEffect(() => {
@@ -448,6 +449,13 @@ export default function App() {
               onCenterBody={handleCenterBody}
               onUseGps={(lat, lon) => { setGpsCoords({ lat, lon }); setCityIdx(cities.length); }}
               onNow={handleNow}
+              onAskAboutBody={(id, body) => {
+                const msg =
+                  lang === 'en'
+                    ? `Tell me about ${id} right now (altitude ${body.alt.toFixed(1)}°, azimuth ${body.az.toFixed(0)}°) and its Vedic significance.`
+                    : `अभी आकाश में ${body.name} (ऊँचाई ${body.alt.toFixed(1)}°, दिगंश ${body.az.toFixed(0)}°) के बारे में खगोलीय और वैदिक जानकारी दें।`;
+                setAiPrompt({ id: Date.now(), text: msg });
+              }}
               t={t}
             />
             <TimeControls
@@ -503,7 +511,7 @@ export default function App() {
               }}
               t={t}
             />
-            <DailyMantra mantra={dailyMantra} t={t} />
+            <DailyMantra mantra={dailyMantra} lang={lang} t={t} />
           </div>
         );
       case 6:
@@ -626,12 +634,15 @@ export default function App() {
         activeCity={activeCity}
         minutes={minutes}
         lang={lang}
+        externalPrompt={aiPrompt}
         t={t}
         onAction={(act) => {
           if (act.type === 'slide' && typeof act.index === 'number') goSlide(act.index);
           else if (act.type === 'center' && act.bodyId) {
             handleCenterBody(act.bodyId);
             goSlide(0);
+          } else if (act.type === 'jumpDate' && act.date) {
+            handleDateInput(act.date);
           }
         }}
       />

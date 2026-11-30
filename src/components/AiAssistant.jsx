@@ -24,7 +24,7 @@ function cleanForSpeech(text) {
     .trim();
 }
 
-export default function AiAssistant({ dateStr, cityIdx, activeCity, minutes, lang, onAction, t }) {
+export default function AiAssistant({ dateStr, cityIdx, activeCity, minutes, lang, externalPrompt, onAction, t }) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -38,6 +38,15 @@ export default function AiAssistant({ dateStr, cityIdx, activeCity, minutes, lan
 
   const bodyRef = useRef(null);
   const recRef = useRef(null);
+  const lastPromptIdRef = useRef(0);
+
+  useEffect(() => {
+    if (externalPrompt && externalPrompt.id && externalPrompt.id !== lastPromptIdRef.current) {
+      lastPromptIdRef.current = externalPrompt.id;
+      setOpen(true);
+      send(externalPrompt.text);
+    }
+  }, [externalPrompt]);
   const sendRef = useRef(null);
 
   useEffect(() => {

@@ -57,6 +57,7 @@ export default function SkyCanvas({
   onCenterBody,
   onUseGps,
   onNow,
+  onAskAboutBody,
   t,
 }) {
   const boxRef = useRef(null);
@@ -1017,6 +1018,16 @@ export default function SkyCanvas({
                 )}
               </dl>
               {tog.cmp && <p className="hint">{t('दूरी जानने के लिए दूसरा ग्रह छुएँ।')}</p>}
+              {onAskAboutBody && (
+                <button
+                  type="button"
+                  className="ai-mini"
+                  style={{ marginTop: 8, width: '100%' }}
+                  onClick={() => onAskAboutBody(sel, b1)}
+                >
+                  ✨ {t('विस्तार से जानें')}
+                </button>
+              )}
             </>
           )}
         </aside>

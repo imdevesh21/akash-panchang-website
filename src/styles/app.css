@@ -2443,3 +2443,12 @@ html.skyfs .ai-fab, html.skyfs .ai-drawer { display: none !important; }
 .ai-mic.on { background: #E11D48; border-color: #FDA4AF; animation: micPulse 1.1s ease-in-out infinite; }
 @keyframes micPulse { 50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.25); } }
 .ai-vnote { font-size: 12px; color: #FF9C8C; text-align: center; }
+
+/* ---- Mantra TTS & AI Reflection + Info Card AI Button ---- */
+.mc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.ai-mini { background: rgba(255, 201, 51, 0.14); border: 1px solid rgba(255, 201, 51, 0.45); color: #FFE28A; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.ai-mini:hover:not(:disabled) { background: var(--amber); color: #1B1405; }
+.ai-mini:disabled { opacity: 0.55; cursor: wait; }
+.mantra-ref { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(143, 168, 255, 0.1); border: 1px solid rgba(143, 168, 255, 0.28); font-size: 14px; line-height: 1.55; }
+.mantra-ref b { display: block; color: var(--amber); font-size: 13px; margin-bottom: 4px; }
+.mantra-ref p { margin: 0; white-space: pre-wrap; }

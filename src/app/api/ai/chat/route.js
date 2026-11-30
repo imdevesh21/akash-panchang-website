@@ -66,6 +66,13 @@ function buildLocalReply(q, ctx, lang) {
 
   if (/एकादशी|ekadashi|पूर्णिमा|purnima|अमावस्या|amavasya|पर्व|व्रत|festival|tyohar|त्योहार|ग्रहण|eclipse|अगला|next|upcoming/.test(low)) {
     actions.push({ type: 'slide', index: 4, label: lang === 'en' ? 'Festivals & Nakshatra' : 'पर्व और नक्षत्र' });
+    if (upcoming.length) {
+      actions.push({
+        type: 'jumpDate',
+        date: upcoming[0].date,
+        label: lang === 'en' ? `Jump to ${upcoming[0].date}` : `${upcoming[0].date} पर जाएँ`,
+      });
+    }
     const list = upcoming.slice(0, 8).map((u) => `• **${u.date}** (${u.vaar}): ${u.items.join(', ')}`).join('\n');
     return {
       reply:
