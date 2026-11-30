@@ -513,7 +513,15 @@ export default function App() {
               }}
               t={t}
             />
-            <DailyMantra mantra={dailyMantra} lang={lang} t={t} />
+            <DailyMantra
+              mantra={dailyMantra}
+              activeCity={activeCity}
+              mantras={mantras}
+              dayBase={dayBase}
+              userName={user?.name || ''}
+              lang={lang}
+              t={t}
+            />
           </div>
         );
       case 6:

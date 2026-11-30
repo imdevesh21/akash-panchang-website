@@ -1,6 +1,5 @@
 'use client';
 import React, { useState, useMemo, useEffect } from 'react';
-import { compute, IST } from '../../shared/panchangEngine.js';
 import { loginWithFirebaseToken, logoutUser } from '../api/client.js';
 import {
   isFirebaseConfigured,
@@ -10,51 +9,8 @@ import {
   resetPasswordEmail,
   firebaseSignOut,
 } from '../lib/firebaseClient.js';
-import { cityLabel, MON, VAAR, pad } from '../utils/format.js';
-
-function clockLabel(ms, baseDay) {
-  const d = new Date(ms + IST);
-  const h = d.getUTCHours();
-  const m = d.getUTCMinutes();
-  const part = h < 4 ? 'रात' : h < 12 ? 'सुबह' : h < 16 ? 'दोपहर' : h < 19 ? 'शाम' : 'रात';
-  const h12 = h % 12 || 12;
-  const same = d.getUTCDate() === baseDay.d && d.getUTCMonth() === baseDay.m;
-  return `${same ? '' : `${d.getUTCDate()} ${MON[d.getUTCMonth()]} को `}${part} ${h12}:${pad(m)} बजे`;
-}
-
-function buildDailyMessage(user, cities, mantras) {
-  if (!user || !cities.length || !mantras.length) return '';
-  const n = new Date(Date.now() + IST);
-  const y = n.getUTCFullYear();
-  const m = n.getUTCMonth();
-  const d = n.getUTCDate();
-  const c = cities[user.city] || cities[0];
-  const r = compute(y, m, d, c[1], c[2], 0);
-  if (!r) return 'संदेश बनाने में समस्या आई।';
-  const base = { m, d };
-  const t0 = r.tithi[0], t1 = r.tithi[1], k0 = r.nakshatra[0], k1 = r.nakshatra[1];
-  const idx = Math.floor(Date.UTC(y, m, d) / 86400000);
-  const mt = mantras[((idx % mantras.length) + mantras.length) % mantras.length];
-  const wd = new Date(Date.UTC(y, m, d)).getUTCDay();
-
-  return [
-    `🙏 नमस्ते${user.name ? ' ' + user.name : ''}!`,
-    '',
-    `🌅 आज का पंचांग — ${VAAR[wd]}, ${d} ${MON[m]} ${y} (${c[0]})`,
-    '',
-    `📅 तिथि: ${t0.paksha} ${t0.name} — ${clockLabel(t0.endMs, base)} तक${t1 ? `, फिर ${t1.paksha} ${t1.name}` : ''}`,
-    `☀️ गते: ${r.sun.gate} ${r.sun.solarMonth} (${r.sun.ritu} ऋतु)`,
-    `⭐ नक्षत्र: ${k0.name} — ${clockLabel(k0.endMs, base)} तक${k1 ? `, फिर ${k1.name}` : ''}`,
-    `🌄 सूर्योदय ${clockLabel(r.sunrise, base).replace(' बजे', '')} · सूर्यास्त ${clockLabel(r.sunset, base)}`,
-    '',
-    `🕉️ दिन की शुरुआत के लिए वेद मन्त्र (${mt.name}):`,
-    mt.text,
-    '',
-    `भावार्थ: ${mt.bhavarth || mt.bhav}`,
-    '',
-    'शुभ दिन! ॐ',
-  ].join('\n');
-}
+import { cityLabel } from '../utils/format.js';
+import { buildWhatsAppSandesh } from '../utils/whatsappTemplate.js';
 
 function mapFirebaseError(err) {
   const code = err?.code || '';
@@ -105,7 +61,13 @@ export default function SignupModal({
     }
   }, [open, user, selectedCityIdx]);
 
-  const msg = useMemo(() => buildDailyMessage(user, cities, mantras), [user, cities, mantras]);
+  const msg = useMemo(
+    () =>
+      user && cities.length
+        ? buildWhatsAppSandesh({ userName: user.name, city: cities[user.city] || cities[0], mantras })
+        : '',
+    [user, cities, mantras]
+  );
 
   if (!open) return null;
 

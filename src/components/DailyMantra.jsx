@@ -2,8 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import { SITE } from '../utils/format.js';
 import { askAkashAI } from '../api/client.js';
+import { buildWhatsAppSandesh } from '../utils/whatsappTemplate.js';
 
-export default function DailyMantra({ mantra, lang = 'hi', t }) {
+export default function DailyMantra({ mantra, activeCity, mantras, dayBase, userName = '', lang = 'hi', t }) {
   const [draft, setDraft] = useState('');
   const [savedText, setSavedText] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
@@ -169,6 +170,25 @@ export default function DailyMantra({ mantra, lang = 'hi', t }) {
         <button type="button" className="ai-mini" disabled={reflectLoading} onClick={handleReflection}>
           {reflectLoading ? '…' : lang === 'en' ? '✨ Daily Reflection' : '✨ दैनिक जीवन में अर्थ'}
         </button>
+        {activeCity && mantras?.length > 0 && (
+          <button
+            type="button"
+            className="ai-mini"
+            onClick={() => {
+              const sandesh = buildWhatsAppSandesh({
+                userName,
+                city: activeCity,
+                mantras,
+                y: dayBase?.y,
+                m: dayBase?.m,
+                d: dayBase?.d,
+              });
+              window.open(`https://wa.me/?text=${encodeURIComponent(sandesh)}`, '_blank', 'noopener');
+            }}
+          >
+            📲 {lang === 'en' ? 'Share on WhatsApp' : 'WhatsApp संदेश भेजें'}
+          </button>
+        )}
         <a className="btn" href={link} target="_blank" rel="noopener noreferrer">
           {t('वेद.com पर पढ़ें ↗')}
         </a>
