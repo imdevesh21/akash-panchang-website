@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { IST, DAY, NAK28, sky, zodiac, nak28Index, moonLonAt } from '../shared/panchangEngine.js';
 import { fetchCities, fetchMantras, fetchSkyData, fetchPanchang, fetchCurrentUser } from './api/client.js';
 import { clamp, pad, cityLabel, hm } from './utils/format.js';
@@ -44,6 +45,7 @@ const SLIDE_DEFS = [
 ];
 
 export default function App() {
+  const router = useRouter();
   const { lang, toggleLang, t } = useTranslation();
   const { sfxOn, toggleSfx, playSfx } = useSlideSfx();
 
@@ -551,6 +553,17 @@ export default function App() {
           onCityChange={handleCityChange}
           user={user}
           onOpenUser={() => setSignupOpen(true)}
+          onGoHome={() => {
+            setSignupOpen(false);
+            setAdminOpen(false);
+            handleNow();
+            goSlide(0);
+            if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+              router.push('/');
+            } else if (typeof window !== 'undefined' && window.location.hash) {
+              window.history.replaceState(null, '', '/');
+            }
+          }}
           lang={lang}
           onToggleLang={toggleLang}
           t={t}

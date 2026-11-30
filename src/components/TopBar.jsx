@@ -12,6 +12,7 @@ export default function TopBar({
   onCityChange,
   user,
   onOpenUser,
+  onGoHome,
   lang,
   onToggleLang,
   t,
@@ -25,7 +26,18 @@ export default function TopBar({
   return (
     <header className="bar">
       <h1>
-        <span className="omh">ॐ</span> {t('आकाश पंचांग')}
+        <a
+          href="/"
+          className="brand-home"
+          onClick={(e) => {
+            if (onGoHome) {
+              e.preventDefault();
+              onGoHome();
+            }
+          }}
+        >
+          <span className="omh">ॐ</span> {t('आकाश पंचांग')}
+        </a>
       </h1>
       <div className="tabs" role="tablist" aria-label={t('दिन')}>
         {tabs.map((tab) => {
