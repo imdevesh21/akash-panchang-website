@@ -21,7 +21,7 @@ export default function SolarSystemOrrery({ isActive, t }) {
     typeof window !== 'undefined' ? !window.matchMedia('(prefers-reduced-motion: reduce)').matches : true
   );
   const [dir, setDir] = useState(1);
-  const [speed, setSpeed] = useState(30);
+  const [speed, setSpeed] = useState(1);
   const [selInfo, setSelInfo] = useState(null);
 
   const stateRef = useRef({
