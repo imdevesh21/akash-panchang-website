@@ -34,9 +34,6 @@ export default function PanchangLimbs({ r, t }) {
           <SegList list={r.nakshatra} t={t} />
         </div>
       </div>
-      <p className="note">
-        {t(`राहु काल ${stamp(r.rahu.from).slice(11)} से ${stamp(r.rahu.to).slice(11)} · अभिजित् मुहूर्त ${stamp(r.abhijit.from).slice(11)} से ${stamp(r.abhijit.to).slice(11)}`)}
-      </p>
     </section>
   );
 }
