@@ -32,7 +32,7 @@ const MON = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप
 
 const SLIDE_DEFS = [
   ['आकाश', 'आज का आकाश, समय चलाएँ और ग्रह चुनें'],
-  ['पंचांग', 'तिथि · वार · नक्षत्र · योग · करण'],
+  ['पंचांग', 'तिथि · वार · नक्षत्र'],
   ['मास', 'सौर और चान्द्र मास, गते, ऋतु'],
   ['अयन', 'उत्तरायण और दक्षिणायन'],
   ['नक्षत्र', 'आज का नक्षत्र और पर्व'],
@@ -409,7 +409,7 @@ export default function App() {
     const vr = festivals.filter((x) => x.kind === 'व्रत').map((x) => x.name);
     return [
       { label: 'आकाश', chips: [['दिन', `${panchang.vaar}, ${dayBase.d} ${MON[dayBase.m]} ${dayBase.y}`], ['स्थान', activeCity[0]], ['सूर्योदय', tm24(panchang.sunrise)], ['सूर्यास्त', tm24(panchang.sunset)]] },
-      { label: 'पंचांग', chips: [['तिथि', `${panchang.tithi[0].paksha} ${panchang.tithi[0].name} · ${tm24(panchang.tithi[0].endMs)} तक`], ['नक्षत्र', `${panchang.nakshatra[0].name} · ${tm24(panchang.nakshatra[0].endMs)} तक`], ['योग', `${panchang.yoga[0].name} · ${tm24(panchang.yoga[0].endMs)} तक`], ['करण', panchang.karana[0].name]] },
+      { label: 'पंचांग', chips: [['तिथि', `${panchang.tithi[0].paksha} ${panchang.tithi[0].name} · ${tm24(panchang.tithi[0].endMs)} तक`], ['नक्षत्र', `${panchang.nakshatra[0].name} · ${tm24(panchang.nakshatra[0].endMs)} तक`]] },
       { label: 'मास', chips: [['गते', panchang.sun.gate], ['सौर मास', `${panchang.sun.solarMonth} · ${panchang.sun.ritu} ऋतु`], ['चान्द्र मास', `${panchang.lunar.amanta}${panchang.lunar.adhika ? ' (अधिक)' : ''} (अमान्त) · ${panchang.lunar.purnimanta} (पूर्णिमान्त)`]] },
       { label: 'अयन', chips: [['अयन', panchang.sun.ayan], ['गोल', panchang.sun.gola], ['सूर्य की क्रान्ति', `${panchang.sun.ayanInfo.dec < 0 ? '−' : ''}${Math.abs(panchang.sun.ayanInfo.dec).toFixed(1)}°`]] },
       { label: 'नक्षत्र', chips: [['नक्षत्र', panchang.nakshatra[0].name], ['पर्व', pv.length ? pv.slice(0, 2).join(' · ') : 'आज कोई विशेष पर्व नहीं'], ...(vr.length ? [['व्रत', vr.slice(0, 2).join(' · ')]] : [])] },
