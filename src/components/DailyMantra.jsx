@@ -1,7 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { SITE } from '../utils/format.js';
-import { askAkashAI } from '../api/client.js';
 import { buildWhatsAppSandesh } from '../utils/whatsappTemplate.js';
 
 export default function DailyMantra({ mantra, activeCity, mantras, dayBase, userName = '', lang = 'hi', t }) {
@@ -9,8 +8,6 @@ export default function DailyMantra({ mantra, activeCity, mantras, dayBase, user
   const [savedText, setSavedText] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
   const [speaking, setSpeaking] = useState(false);
-  const [reflection, setReflection] = useState('');
-  const [reflectLoading, setReflectLoading] = useState(false);
 
   const key = mantra ? `bb:${mantra.v}${mantra.ref.join('-')}` : '';
 
@@ -24,7 +21,6 @@ export default function DailyMantra({ mantra, activeCity, mantras, dayBase, user
     setSavedText(initial);
     setDraft(initial);
     setStatusMsg('');
-    setReflection('');
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       window.speechSynthesis.cancel();
       setSpeaking(false);
@@ -51,23 +47,6 @@ export default function DailyMantra({ mantra, activeCity, mantras, dayBase, user
     u.onerror = () => setSpeaking(false);
     setSpeaking(true);
     synth.speak(u);
-  };
-
-  const handleReflection = async () => {
-    if (!mantra || reflectLoading) return;
-    setReflectLoading(true);
-    try {
-      const prompt =
-        lang === 'en'
-          ? `Give a short 3-line practical reflection for daily life today based on today's Veda Mantra (${mantra.name}): ${mantra.bhav}`
-          : `आज के वेद मन्त्र (${mantra.name}) के आधार पर दैनिक जीवन के लिए 3 पंक्तियों का सरल और व्यावहारिक संदेश दें: ${mantra.bhav}`;
-      const res = await askAkashAI({ message: prompt, lang });
-      setReflection(res.reply || '');
-    } catch {
-      setReflection(lang === 'en' ? mantra.bhav : mantra.bhavarth || mantra.bhav);
-    } finally {
-      setReflectLoading(false);
-    }
   };
 
   if (!mantra) return null;
@@ -157,18 +136,9 @@ export default function DailyMantra({ mantra, activeCity, mantras, dayBase, user
           </div>
         </details>
       </div>
-      {reflection && (
-        <div className="mantra-ref">
-          <b>✨ {lang === 'en' ? 'Daily Reflection' : 'दैनिक जीवन में अर्थ'}</b>
-          <p>{reflection}</p>
-        </div>
-      )}
       <div className="mc-row">
         <button type="button" className="ai-mini" onClick={toggleSpeak}>
           {speaking ? (lang === 'en' ? '⏹ Stop' : '⏹ रोकें') : lang === 'en' ? '🔊 Listen' : '🔊 सुनें'}
-        </button>
-        <button type="button" className="ai-mini" disabled={reflectLoading} onClick={handleReflection}>
-          {reflectLoading ? '…' : lang === 'en' ? '✨ Daily Reflection' : '✨ दैनिक जीवन में अर्थ'}
         </button>
         {activeCity && mantras?.length > 0 && (
           <button

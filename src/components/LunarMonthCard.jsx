@@ -1,14 +1,20 @@
 'use client';
 import React from 'react';
 import { stamp, deg } from '../utils/format.js';
+import { MoonPhaseBadge } from './PanchangBadges.jsx';
 
 export default function LunarMonthCard({ r, moonLon00, t }) {
   if (!r) return null;
   const rows = [
-    ['चान्द्र मास', r.lunar.purnimanta],
-    ['अमान्त मास', r.lunar.amanta + (r.lunar.adhika ? ' (अधिक)' : '')],
-    ['पक्ष', r.lunar.paksha],
-    ['तिथि', r.tithi[0].name],
+    ['चान्द्र मास', t(r.lunar.amanta + (r.lunar.adhika ? ' (अधिक)' : ''))],
+    ['पक्ष', t(r.lunar.paksha)],
+    [
+      'तिथि',
+      <span key="ti">
+        <MoonPhaseBadge num={r.tithi[0].num} />
+        {t(r.tithi[0].name)}
+      </span>,
+    ],
     ['तिथ्यान्त काल', stamp(r.tithi[0].endMs)],
     ['चन्द्रोदय', r.moonrise ? stamp(r.moonrise) : '—'],
     ['चन्द्रास्त', r.moonset ? stamp(r.moonset) : '—'],
@@ -24,7 +30,7 @@ export default function LunarMonthCard({ r, moonLon00, t }) {
         {rows.map(([k, v]) => (
           <div key={k}>
             <dt>{t(k)}</dt>
-            <dd>{t(String(v))}</dd>
+            <dd>{v}</dd>
           </div>
         ))}
       </dl>

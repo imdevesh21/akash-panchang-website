@@ -36,7 +36,7 @@ export default function TopBar({
             }
           }}
         >
-          <span className="omh">ॐ</span> {t('आकाश पंचांग')}
+          <span className="omh">ॐ</span> {t('श्री मोहन कृति आर्ष पत्रकम्')}
         </a>
       </h1>
       <div className="tabs" role="tablist" aria-label={t('दिन')}>

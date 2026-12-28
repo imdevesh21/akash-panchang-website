@@ -1,17 +1,20 @@
 'use client';
 import React from 'react';
+import { names } from '../../shared/panchangEngine.js';
 import { stamp, deg, dm } from '../utils/format.js';
+import { SunGateBadge } from './PanchangBadges.jsx';
 
 export default function SolarMonthCard({ r, t }) {
   if (!r) return null;
+  const rashiIdx = Math.floor(r.sun.trop / 30) % 12;
   const rows = [
-    ['गते', r.sun.gate],
-    ['मास', r.sun.solarMonth],
-    ['ऋतु', r.sun.ritu],
+    ['गते', <SunGateBadge key="gate" n={r.sun.gate} size="sm" />],
+    ['मास', t(r.sun.solarMonth)],
+    ['ऋतु', t(r.sun.ritu)],
     ['सूर्योदय', stamp(r.sunrise)],
     ['सूर्यास्त', stamp(r.sunset)],
     ['सूर्य भोगांश', deg(r.sun.trop)],
-    ['सूर्य राशि (निरयन)', `${r.sun.rashi} ${dm(r.sun.sid % 30)}`],
+    ['सूर्य राशि', `${t(names.rashi[rashiIdx])} ${dm(r.sun.trop % 30)}`],
   ];
 
   return (
@@ -23,7 +26,7 @@ export default function SolarMonthCard({ r, t }) {
         {rows.map(([k, v]) => (
           <div key={k}>
             <dt>{t(k)}</dt>
-            <dd>{t(String(v))}</dd>
+            <dd>{v}</dd>
           </div>
         ))}
       </dl>

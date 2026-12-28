@@ -8,40 +8,25 @@ import { useTranslation } from './hooks/useTranslation.js';
 import { useSlideSfx } from './hooks/useSlideSfx.js';
 
 import TopBar from './components/TopBar.jsx';
+import VedicCalendar from './components/VedicCalendar.jsx';
 import SkyCanvas from './components/SkyCanvas.jsx';
 import TimeControls from './components/TimeControls.jsx';
-import PanchangLimbs from './components/PanchangLimbs.jsx';
-import SolarMonthCard from './components/SolarMonthCard.jsx';
-import LunarMonthCard from './components/LunarMonthCard.jsx';
-import AyanaCard, { YearScrubber } from './components/AyanaCard.jsx';
-import { NakshatraCard, FestivalsCard } from './components/NakshatraAndFestivals.jsx';
 import PlanetsTable from './components/PlanetsTable.jsx';
 import DailyMantra from './components/DailyMantra.jsx';
-import SolarSystemOrrery from './components/SolarSystemOrrery.jsx';
-import VedicView from './components/VedicView.jsx';
 import ZodiacWheelPanel from './components/ZodiacWheelPanel.jsx';
-import EclipticMap2D from './components/EclipticMap2D.jsx';
 import YogataraTable from './components/YogataraTable.jsx';
 import RecapStrip from './components/RecapStrip.jsx';
 import StarfieldBackground from './components/StarfieldBackground.jsx';
 import SignupModal from './components/SignupModal.jsx';
 import AdminPanel from './components/AdminPanel.jsx';
-import AiAssistant from './components/AiAssistant.jsx';
 
 const MON = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितम्बर', 'अक्टूबर', 'नवम्बर', 'दिसम्बर'];
 
 const SLIDE_DEFS = [
+  ['कालदर्शक', 'तारीख़ चुनें: पंचांग, मास, अयन, नक्षत्र और समझें'],
   ['आकाश', 'आज का आकाश, समय चलाएँ और ग्रह चुनें'],
-  ['पंचांग', 'तिथि · वार · नक्षत्र'],
-  ['मास', 'सौर और चान्द्र मास, गते, ऋतु'],
-  ['अयन', 'उत्तरायण और दक्षिणायन'],
-  ['नक्षत्र', 'आज का नक्षत्र और पर्व'],
   ['ग्रह', 'आकाश में ग्रह और आज का मन्त्र'],
-  ['सौरमण्डल', 'ग्रहों की चाल: घुमाएँ और समय चलाएँ'],
-  ['वैदिक दृष्टि', 'ॐ · आर्य समाज के दस नियम'],
-  ['राशि चक्र', '28 नक्षत्र और राशियाँ'],
-  ['2D चित्र', 'सभी ग्रह और नक्षत्र एक नक्शे में'],
-  ['योगतारा', '28 नक्षत्रों के योगतारा'],
+  ['राशि चक्र', 'राशियाँ और 28 नक्षत्रों की तालिका'],
 ];
 
 export default function App() {
@@ -83,7 +68,6 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [signupOpen, setSignupOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
-  const [aiPrompt, setAiPrompt] = useState(null);
 
   // Hydrate client-only state (clock, localStorage, hash, and real /api/auth/me session)
   useEffect(() => {
@@ -186,8 +170,6 @@ export default function App() {
 
   const panchang = panchangRes?.panchang || null;
   const festivals = panchangRes?.festivals || [];
-  const nakDetail = panchangRes?.nakDetail || null;
-  const moonLon00 = panchangRes?.moonLon00 ?? 0;
 
   // Current instant in ms
   const ms = useMemo(() => Date.UTC(dayBase.y, dayBase.m, dayBase.d) - IST + minutes * 60e3, [dayBase, minutes]);
@@ -408,11 +390,19 @@ export default function App() {
     const pv = festivals.filter((x) => x.kind !== 'व्रत').map((x) => x.name);
     const vr = festivals.filter((x) => x.kind === 'व्रत').map((x) => x.name);
     return [
+      {
+        label: 'कालदर्शक',
+        chips: [
+          ['तिथि', `${panchang.tithi[0].paksha} ${panchang.tithi[0].name} · ${tm24(panchang.tithi[0].endMs)} तक`],
+          ['गते', panchang.sun.gate],
+          ['सौर मास', `${panchang.sun.solarMonth} · ${panchang.sun.ritu} ऋतु`],
+          ['अयन', panchang.sun.ayan],
+          ['नक्षत्र', panchang.nakshatra[0].name],
+          ['पर्व', pv.length ? pv.slice(0, 2).join(' · ') : 'आज कोई विशेष पर्व नहीं'],
+          ...(vr.length ? [['व्रत', vr.slice(0, 2).join(' · ')]] : []),
+        ],
+      },
       { label: 'आकाश', chips: [['दिन', `${panchang.vaar}, ${dayBase.d} ${MON[dayBase.m]} ${dayBase.y}`], ['स्थान', activeCity[0]], ['सूर्योदय', tm24(panchang.sunrise)], ['सूर्यास्त', tm24(panchang.sunset)]] },
-      { label: 'पंचांग', chips: [['तिथि', `${panchang.tithi[0].paksha} ${panchang.tithi[0].name} · ${tm24(panchang.tithi[0].endMs)} तक`], ['नक्षत्र', `${panchang.nakshatra[0].name} · ${tm24(panchang.nakshatra[0].endMs)} तक`]] },
-      { label: 'मास', chips: [['गते', panchang.sun.gate], ['सौर मास', `${panchang.sun.solarMonth} · ${panchang.sun.ritu} ऋतु`], ['चान्द्र मास', `${panchang.lunar.amanta}${panchang.lunar.adhika ? ' (अधिक)' : ''} (अमान्त) · ${panchang.lunar.purnimanta} (पूर्णिमान्त)`]] },
-      { label: 'अयन', chips: [['अयन', panchang.sun.ayan], ['गोल', panchang.sun.gola], ['सूर्य की क्रान्ति', `${panchang.sun.ayanInfo.dec < 0 ? '−' : ''}${Math.abs(panchang.sun.ayanInfo.dec).toFixed(1)}°`]] },
-      { label: 'नक्षत्र', chips: [['नक्षत्र', panchang.nakshatra[0].name], ['पर्व', pv.length ? pv.slice(0, 2).join(' · ') : 'आज कोई विशेष पर्व नहीं'], ...(vr.length ? [['व्रत', vr.slice(0, 2).join(' · ')]] : [])] },
       { label: 'ग्रह', chips: dailyMantra ? [['आज का मन्त्र', dailyMantra.name]] : [] },
     ];
   }, [panchang, festivals, dayBase, activeCity, dailyMantra]);
@@ -427,6 +417,16 @@ export default function App() {
     if (!panchang && apiLoading) return <p className="err">लोड हो रहा है…</p>;
     switch (idx) {
       case 0:
+        return (
+          <VedicCalendar
+            ctx={ctx}
+            activeCity={activeCity}
+            onPickDate={handleDateInput}
+            lang={lang}
+            t={t}
+          />
+        );
+      case 1:
         return (
           <>
             <SkyCanvas
@@ -451,13 +451,6 @@ export default function App() {
               onCenterBody={handleCenterBody}
               onUseGps={(lat, lon) => { setGpsCoords({ lat, lon }); setCityIdx(cities.length); }}
               onNow={handleNow}
-              onAskAboutBody={(id, body) => {
-                const msg =
-                  lang === 'en'
-                    ? `Tell me about ${id} right now (altitude ${body.alt.toFixed(1)}°, azimuth ${body.az.toFixed(0)}°) and its Vedic significance.`
-                    : `अभी आकाश में ${body.name} (ऊँचाई ${body.alt.toFixed(1)}°, दिगंश ${body.az.toFixed(0)}°) के बारे में खगोलीय और वैदिक जानकारी दें।`;
-                setAiPrompt({ id: Date.now(), text: msg });
-              }}
               t={t}
             />
             <TimeControls
@@ -474,42 +467,20 @@ export default function App() {
             />
           </>
         );
-      case 1:
-        return <PanchangLimbs r={panchang} t={t} />;
       case 2:
-        return (
-          <>
-            <SolarMonthCard r={panchang} t={t} />
-            <LunarMonthCard r={panchang} moonLon00={moonLon00} t={t} />
-          </>
-        );
-      case 3:
-        return (
-          <>
-            <YearScrubber off={off} onSetOffset={handleTabOrOffset} t={t} />
-            <AyanaCard r={panchang} ms={ms} t={t} />
-          </>
-        );
-      case 4:
-        return (
-          <>
-            <NakshatraCard nk={nakDetail} t={t} />
-            <FestivalsCard festivals={festivals} t={t} />
-          </>
-        );
-      case 5:
         return (
           <div className="cols">
             <PlanetsTable
               skyData={skyData}
               zodiacList={zodiacList}
+              ms={ms}
               sel={sel}
               sel2={sel2}
               compareMode={tog.cmp}
               onPickBody={(id, multi) => {
                 if (multi) handleSelectBody(id, true);
                 else handleCenterBody(id);
-                goSlide(0);
+                goSlide(1);
               }}
               t={t}
             />
@@ -524,20 +495,13 @@ export default function App() {
             />
           </div>
         );
-      case 6:
-        return <SolarSystemOrrery isActive={slideIdx === 6} t={t} />;
-      case 7:
-        return <VedicView t={t} />;
-      case 8:
-        return <ZodiacWheelPanel ms={ms} minutes={minutes} zodiacList={zodiacList} isActive={slideIdx === 8} t={t} />;
-      case 9:
-        return <EclipticMap2D ms={ms} minutes={minutes} zodiacList={zodiacList} curNakIdx={curNakIdx} t={t} />;
-      case 10:
+      case 3:
         return (
           <>
+            <ZodiacWheelPanel ms={ms} minutes={minutes} zodiacList={zodiacList} isActive={slideIdx === 3} t={t} />
             <YogataraTable currentNak={NAK28.names[curNakIdx]} t={t} />
             <p className="foot">
-              <span>{t('समय भारतीय मानक समय (IST) में हैं। सूर्य भोगांश सूर्योदय के क्षण का और चन्द्र भोगांश उस दिन 00:00 UTC का है, दोनों सायन। सूर्योदय और सूर्यास्त सूर्य बिम्ब के केन्द्र के क्षितिज (0°) पर आने के क्षण हैं। ग्रह, सूर्य और चन्द्र की स्थिति दिए गए क्षण पर ΔT के बिना ली गई है। मासों की गणना, उदय-अस्त और पर्वों के नियम स्थान के अक्षांश-देशांतर पर टिके हैं।')}</span>
+              <span>{t('समय भारतीय मानक समय (IST) में हैं। सूर्य भोगांश सूर्योदय के क्षण का और चन्द्र भोगांश उस दिन 00:00 UTC का है, दोनों ऋतुबद्ध। सूर्योदय और सूर्यास्त सूर्य बिम्ब के केन्द्र के क्षितिज (0°) पर आने के क्षण हैं। ग्रह, सूर्य और चन्द्र की स्थिति दिए गए क्षण पर ΔT के बिना ली गई है। मासों की गणना, उदय-अस्त और पर्वों के नियम स्थान के अक्षांश-देशांतर पर टिके हैं।')}</span>
               <span>{t('तारे और तारामण्डल रेखाएँ d3-celestial (हिपार्कोस सूची) से, सूर्य, चन्द्र और ग्रह astronomy-engine से। आकाशगंगा की चमक अनुमानित चित्र है। मन्त्र ')}<a href="https://xn--j2b3a4c.com/" target="_blank" rel="noopener noreferrer">{t('वेद.com')}</a> {t('से जुड़े हैं।')}</span>
             </p>
           </>
@@ -580,7 +544,6 @@ export default function App() {
         <div className="stage" onWheel={handleStageWheel}>
           {SLIDE_DEFS.map(([title, sub], i) => {
             const cls = `slide${i === slideIdx ? ' on' : ''}${i < slideIdx ? ' before' : ''}`;
-            const twoCol = i === 2 || i === 4;
             return (
               <div key={title} className={cls} role="group" aria-label={t(title)}>
                 <RecapStrip prevSlides={recapData.slice(0, Math.min(i, recapData.length))} t={t} />
@@ -588,7 +551,7 @@ export default function App() {
                   <b>{t(title)}</b>
                   <span>{t(sub)}</span>
                 </div>
-                <div className={`slide-in${twoCol ? ' two' : ''}`}>{renderSlideContent(i)}</div>
+                <div className="slide-in">{renderSlideContent(i)}</div>
               </div>
             );
           })}
@@ -647,25 +610,6 @@ export default function App() {
         }}
         cities={cities}
         mantras={mantras}
-      />
-
-      <AiAssistant
-        dateStr={dateStr}
-        cityIdx={cityIdx}
-        activeCity={activeCity}
-        minutes={minutes}
-        lang={lang}
-        externalPrompt={aiPrompt}
-        t={t}
-        onAction={(act) => {
-          if (act.type === 'slide' && typeof act.index === 'number') goSlide(act.index);
-          else if (act.type === 'center' && act.bodyId) {
-            handleCenterBody(act.bodyId);
-            goSlide(0);
-          } else if (act.type === 'jumpDate' && act.date) {
-            handleDateInput(act.date);
-          }
-        }}
       />
     </>
   );

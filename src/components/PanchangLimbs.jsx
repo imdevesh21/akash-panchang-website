@@ -1,11 +1,15 @@
 'use client';
 import React from 'react';
 import { stamp } from '../utils/format.js';
+import { MoonPhaseBadge } from './PanchangBadges.jsx';
 
 function SegList({ list, showPaksha, t }) {
   return list.map((s, i) => (
     <div className="seg" key={i}>
-      <b>{t((showPaksha ? s.paksha + ' ' : '') + s.name)}</b>
+      <b>
+        {showPaksha && <MoonPhaseBadge num={s.num} />}
+        {t((showPaksha ? s.paksha + ' ' : '') + s.name)}
+      </b>
       <span>{t(`${stamp(s.endMs)} तक`)}</span>
     </div>
   ));
@@ -16,7 +20,7 @@ export default function PanchangLimbs({ r, t }) {
   return (
     <section className="win wide">
       <header>
-        <h2>{t('पंचांग के पाँच अंग')}</h2>
+        <h2>{t('पंचांग के तीन अंग')}</h2>
       </header>
       <div className="five">
         <div>

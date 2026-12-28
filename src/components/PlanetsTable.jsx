@@ -1,10 +1,11 @@
 'use client';
 import React from 'react';
-import { names } from '../../shared/panchangEngine.js';
-import { BODY, dm } from '../utils/format.js';
+import { names, ayanamsa } from '../../shared/panchangEngine.js';
+import { BODY, dm, n360 } from '../utils/format.js';
 
-export default function PlanetsTable({ skyData, zodiacList, sel, sel2, compareMode, onPickBody, t }) {
+export default function PlanetsTable({ skyData, zodiacList, ms, sel, sel2, compareMode, onPickBody, t }) {
   if (!skyData || !zodiacList) return null;
+  const ay = ms ? ayanamsa(ms) : 0;
 
   return (
     <section className="win">
@@ -16,12 +17,13 @@ export default function PlanetsTable({ skyData, zodiacList, sel, sel2, compareMo
           <tr>
             <th></th>
             <th>{t('ऊँचाई')}</th>
-            <th>{t('राशि (निरयन)')}</th>
+            <th>{t('राशि')}</th>
           </tr>
         </thead>
         <tbody>
           {skyData.bodies.map((b) => {
             const z = zodiacList.find((x) => x.id === b.id);
+            const lon = z ? n360(z.sid + ay) : 0;
             const cls = [b.alt > 0 ? '' : 'dn', b.id === sel ? 'sel' : '', b.id === sel2 ? 'sel2' : ''].filter(Boolean).join(' ');
             return (
               <tr key={b.id} className={cls}>
@@ -36,13 +38,13 @@ export default function PlanetsTable({ skyData, zodiacList, sel, sel2, compareMo
                   </button>
                 </th>
                 <td>{b.alt.toFixed(1)}°</td>
-                <td>{z ? `${t(names.rashi[Math.floor(z.sid / 30)])} ${dm(z.sid % 30)}` : '—'}</td>
+                <td>{z ? `${t(names.rashi[Math.floor(lon / 30)])} ${dm(lon % 30)}` : '—'}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <p className="note">{t('किसी नाम को छूने पर आकाश उसी की ओर घूम जाता है। राशि निरयन (लाहिरी) हैं।')}</p>
+      <p className="note">{t('किसी नाम को छूने पर आकाश उसी की ओर घूम जाता है। राशियाँ ऋतुबद्ध भोगांश से हैं।')}</p>
     </section>
   );
 }
