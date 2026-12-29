@@ -1,7 +1,7 @@
 'use client';
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { Astronomy, NAK28, moonLonAt, names } from '../../shared/panchangEngine.js';
-import { BODY, DAY, NAMED, RAD, clamp, dirName, dm, hm, pad, skyColors } from '../utils/format.js';
+import { Astronomy, NAK28, moonLonAt, names, ayanamsa } from '../../shared/panchangEngine.js';
+import { BODY, DAY, NAMED, RAD, clamp, dirName, dm, hm, n360, pad, skyColors } from '../utils/format.js';
 
 function starColor(bv) {
   return bv < 0 ? '188,208,255' : bv < 0.45 ? '240,244,255' : bv < 0.9 ? '255,236,190' : bv < 1.3 ? '255,206,150' : '255,170,120';
