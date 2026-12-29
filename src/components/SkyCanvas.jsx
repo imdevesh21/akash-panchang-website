@@ -993,8 +993,8 @@ export default function SkyCanvas({
                 </div>
                 {z1 && (
                   <div>
-                    <dt>{t('राशि (निरयन)')}</dt>
-                    <dd>{t(names.rashi[Math.floor(z1.sid / 30)])} {dm(z1.sid % 30)}</dd>
+                    <dt>{t('राशि')}</dt>
+                    <dd>{t(names.rashi[Math.floor(n360(z1.sid + ayanamsa(ms)) / 30)])} {dm(n360(z1.sid + ayanamsa(ms)) % 30)}</dd>
                   </div>
                 )}
                 {sel === 'Moon' && (

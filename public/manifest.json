@@ -1,0 +1,22 @@
+{
+  "name": "श्री मोहन कृति आर्ष पत्रकम्",
+  "short_name": "आर्ष पत्रकम्",
+  "description": "ऋतुबद्ध वैदिक पञ्चाङ्ग, कालदर्शक, जीवंत आकाश और वेद मन्त्र।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070F",
+  "theme_color": "#05070F",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "/icons/icon32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}

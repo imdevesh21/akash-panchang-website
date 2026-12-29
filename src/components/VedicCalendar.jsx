@@ -268,6 +268,15 @@ export default function VedicCalendar({ ctx, activeCity, onPickDate, lang = 'hi'
                       </span>
                       <span>{hmDiff(ti.endMs, base)}</span>
                     </div>
+                    {d.r.tithi.length > 2 && d.r.tithi[1].endMs < d.r.nextSunrise && (
+                      <div className="kd-ti kd-kshaya" title={isEn ? 'Kshaya tithi (skipped)' : 'क्षय तिथि'}>
+                        <span>
+                          <MoonPhaseBadge num={d.r.tithi[1].num} />
+                          {isEn ? 'Kshaya: ' : 'क्ष० '}{t(d.r.tithi[1].name)}
+                        </span>
+                        <span>{hmDiff(d.r.tithi[1].endMs, base)}</span>
+                      </div>
+                    )}
                     <div className="kd-mid">
                       <SunGateBadge n={d.r.sun.gate} />
                       <span className="kd-dt">

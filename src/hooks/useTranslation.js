@@ -8,7 +8,6 @@ const PH_KEYS = Object.keys(PHRASES).sort((a, b) => b.length - a.length);
 
 const RULES = [
   [/अयन का (\d+(?:\.\d+)?)% बीत चुका \((\d+) दिन बीते, (\d+) दिन शेष, कुल (\d+(?:\.\d+)?) दिन\)/g, 'Ayana is $1% complete ($2 days passed, $3 days left, $4 days in total)'],
-  [/राहु काल (\S+) से (\S+) · अभिजित् मुहूर्त (\S+) से (\S+)/g, 'Rahu Kaal $1 to $2 · Abhijit Muhurta $3 to $4'],
   [/अयन का (\d+(?:\.\d+)?) प्रतिशत बीता/g, 'Ayana $1 percent complete'],
   [/(\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?|\d{1,2}:\d{2}(?::\d{2})?) तक/g, 'until $1'],
   [/(\d{1,2}) (जनवरी|फ़रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितम्बर|अक्टूबर|नवम्बर|दिसम्बर) (\d{4})/g, (_m, d, mo, y) => `${d} ${WORDS[mo] || mo} ${y}`],
@@ -61,7 +60,10 @@ export function useTranslation() {
   useEffect(() => {
     document.documentElement.lang = lang === 'en' ? 'en' : 'hi';
     document.documentElement.classList.toggle('en', lang === 'en');
-    document.title = lang === 'en' ? 'Akash Panchang' : 'आकाश पंचांग';
+    document.title =
+      lang === 'en'
+        ? 'Shri Mohan Kriti Arsh Patrakam (The Only Vedic Panchang)'
+        : 'श्री मोहन कृति आर्ष पत्रकम् (एकमात्र वैदिक पञ्चाङ्ग)';
   }, [lang]);
 
   const setLang = useCallback((next) => {
